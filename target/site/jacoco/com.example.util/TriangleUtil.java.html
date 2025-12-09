@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TriangleUtil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TriangleNextDate</a> &gt; <a href="index.source.html" class="el_package">com.example.util</a> &gt; <span class="el_source">TriangleUtil.java</span></div><h1>TriangleUtil.java</h1><pre class="source lang-java linenums">package com.example.util;
+
+<span class="nc" id="L3">public class TriangleUtil {</span>
+
+    private static final double EPS = 1e-9;
+
+    /**
+     * Classify triangle by three side lengths (double).
+     * Returns a TriangleType constant.
+     */
+    public static TriangleType classify(double a, double b, double c) {
+        // Validate numeric
+<span class="pc bpc" id="L13" title="2 of 6 branches missed.">        if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c) ||</span>
+<span class="pc bpc" id="L14" title="3 of 6 branches missed.">            Double.isInfinite(a) || Double.isInfinite(b) || Double.isInfinite(c)) {</span>
+<span class="fc" id="L15">            return TriangleType.INVALID;</span>
+        }
+
+        // non-positive check
+<span class="pc bpc" id="L19" title="2 of 6 branches missed.">        if (a &lt;= 0.0 + EPS || b &lt;= 0.0 + EPS || c &lt;= 0.0 + EPS) {</span>
+<span class="fc" id="L20">            return TriangleType.INVALID;</span>
+        }
+
+        // sort sides so that x &lt;= y &lt;= z to simplify checks
+<span class="fc" id="L24">        double x = a, y = b, z = c;</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (x &gt; y) { double t = x; x = y; y = t; }</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (y &gt; z) { double t = y; y = z; z = t; }</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (x &gt; y) { double t = x; x = y; y = t; }</span>
+
+        // triangle inequality: x + y &gt; z is required for valid triangle
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (x + y + EPS &lt; z) {</span>
+<span class="fc" id="L31">            return TriangleType.NOT_TRIANGLE;</span>
+        }
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (Math.abs(x + y - z) &lt;= EPS) {</span>
+            // degenerate (collinear) — treat as NOT_TRIANGLE by our spec
+<span class="fc" id="L35">            return TriangleType.NOT_TRIANGLE;</span>
+        }
+
+<span class="fc bfc" id="L38" title="All 4 branches covered.">        boolean allEqual = nearlyEqual(x, y) &amp;&amp; nearlyEqual(y, z);</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (allEqual) return TriangleType.EQUILATERAL;</span>
+
+<span class="pc bpc" id="L41" title="1 of 6 branches missed.">        boolean twoEqual = nearlyEqual(x, y) || nearlyEqual(y, z) || nearlyEqual(x, z);</span>
+
+<span class="fc" id="L43">        boolean isRight = isRightAngled(x, y, z);</span>
+
+<span class="fc bfc" id="L45" title="All 4 branches covered.">        if (isRight &amp;&amp; twoEqual) return TriangleType.RIGHT_ISOSCELES;</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (isRight) return TriangleType.RIGHT;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (twoEqual) return TriangleType.ISOSCELES;</span>
+<span class="fc" id="L48">        return TriangleType.SCALENE;</span>
+    }
+
+    private static boolean nearlyEqual(double u, double v) {
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        return Math.abs(u - v) &lt;= EPS * Math.max(1.0, Math.max(Math.abs(u), Math.abs(v)));</span>
+    }
+
+    private static boolean isRightAngled(double x, double y, double z) {
+        // x &lt;= y &lt;= z so check x^2 + y^2 == z^2
+<span class="fc" id="L57">        double lhs = x * x + y * y;</span>
+<span class="fc" id="L58">        double rhs = z * z;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        return Math.abs(lhs - rhs) &lt;= 1e-7 * Math.max(1.0, Math.max(Math.abs(lhs), Math.abs(rhs)));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

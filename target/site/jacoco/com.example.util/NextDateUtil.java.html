@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NextDateUtil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TriangleNextDate</a> &gt; <a href="index.source.html" class="el_package">com.example.util</a> &gt; <span class="el_source">NextDateUtil.java</span></div><h1>NextDateUtil.java</h1><pre class="source lang-java linenums">package com.example.util;
+
+import java.time.DateTimeException;
+import java.time.LocalDate;
+
+<span class="nc" id="L6">public class NextDateUtil {</span>
+
+    /**
+     * Return next date as &quot;d/M/yyyy&quot; string for given day, month, year.
+     * Throws IllegalArgumentException for invalid input.
+     */
+    public static String nextDate(int d, int m, int y) {
+        // Define allowed year range: 1..9999 (consistent with Java LocalDate)
+<span class="pc bpc" id="L14" title="1 of 4 branches missed.">        if (y &lt; 1 || y &gt; 9999) {</span>
+<span class="fc" id="L15">            throw new IllegalArgumentException(&quot;Year out of range: &quot; + y);</span>
+        }
+<span class="pc bpc" id="L17" title="1 of 4 branches missed.">        if (m &lt; 1 || m &gt; 12) {</span>
+<span class="fc" id="L18">            throw new IllegalArgumentException(&quot;Month out of range: &quot; + m);</span>
+        }
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        if (d &lt; 1) {</span>
+<span class="fc" id="L21">            throw new IllegalArgumentException(&quot;Day out of range: &quot; + d);</span>
+        }
+        try {
+<span class="fc" id="L24">            LocalDate date = LocalDate.of(y, m, d);</span>
+<span class="fc" id="L25">            LocalDate next = date.plusDays(1);</span>
+<span class="fc" id="L26">            return String.format(&quot;%d/%d/%d&quot;, next.getDayOfMonth(), next.getMonthValue(), next.getYear());</span>
+<span class="fc" id="L27">        } catch (DateTimeException ex) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;Invalid date: &quot; + d + &quot;/&quot; + m + &quot;/&quot; + y, ex);</span>
+        }
+    }
+
+    /**
+     * Leap year helper if needed separately.
+     */
+    public static boolean isLeapYear(int year) {
+<span class="nc" id="L36">        return java.time.Year.isLeap(year);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
